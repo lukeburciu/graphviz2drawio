@@ -22,11 +22,30 @@ brew install graphviz2drawio
 
 ### Linux
 
-It is recommended to use [pipx](https://pipx.pypa.io/stable/) to install and run the CLI tool. If you wish to use the library, you can install with `pip` instead.
+It is recommended to use [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/stable/) to install and run the CLI tool. If you wish to use the library, you can install with `pip` instead.
 
 Note that the graphviz library is required before installing this package.
 
-#### Ubuntu / Debian
+#### With uv (recommended)
+
+```bash
+# Install uv if you haven't already
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Ubuntu / Debian
+sudo apt update && sudo apt install graphviz graphviz-dev
+uv tool install graphviz2drawio
+# To update: uv tool upgrade graphviz2drawio
+
+# Fedora
+sudo dnf install graphviz graphviz-devel
+uv tool install graphviz2drawio  
+# To update: uv tool upgrade graphviz2drawio
+```
+
+#### With pipx
+
+##### Ubuntu / Debian
 
 ```bash
 sudo apt update
@@ -35,7 +54,7 @@ pipx install graphviz2drawio
 # To update: pipx upgrade graphviz2drawio
 ```
 
-#### Fedora
+##### Fedora
 
 ```bash
 sudo dnf install pipx

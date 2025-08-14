@@ -1,3 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphviz2drawio"
+version = "1.1.0"
+description = "Convert graphviz (dot) files to draw.io / lucid (mxGraph) format. Beautiful and editable graphs in your favorite editor."
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+authors = [
+    {name = "Harold Martin", email = "harold.martin@gmail.com"}
+]
+keywords = ["graphviz", "graph", "agraph", "dot", "convert", "conversion", "diagrams", "drawio", "mxgraph", "maxgraph", "Lucidchart"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers", 
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11", 
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "puremagic==1.30",
+    "pygraphviz==1.14", 
+    "svg.path==6.3",
+]
+
+[project.optional-dependencies]
+test = [
+    "diagrams",
+    "pytest",
+    "pytest-cov",
+]
+
+[project.scripts]
+graphviz2drawio = "graphviz2drawio.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/hbmartin/graphviz2drawio/"
+"Bug Reports" = "https://github.com/hbmartin/graphviz2drawio/issues"
+Source = "https://github.com/hbmartin/graphviz2drawio/"
+
+[tool.setuptools]
+packages = ["graphviz2drawio", "graphviz2drawio.models", "graphviz2drawio.mx"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+graphviz2drawio = ["py.typed"]
+
 [tool.pyrefly]
 search_path = ["./graphviz2drawio"]
 
